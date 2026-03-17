@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Page</title>
+</head>
+
+<body>
+
+<a href="/">Home</a> |
+<a href="/poly/url0">URL0</a> |
+<a href="/poly/url1">URL1</a> |
+<a href="/poly/url2">URL2</a> |
+<a href="/poly/url3">URL3</a> |
+<a href="/poly/url4">URL4</a>
+
+<hr>
+
+<h1>Page: <b th:text="${message}"></b></h1>
+
+<hr>
+
+<ul>
+
+    <li sec:authorize="isAuthenticated()">
+        Username:
+        <b sec:authentication="name"></b>
+    </li>
+
+    <li sec:authorize="isAuthenticated()">
+        Roles:
+        <b sec:authentication="principal.authorities"></b>
+    </li>
+
+    <li sec:authorize="isAnonymous()">
+        Bạn chưa đăng nhập
+    </li>
+
+    <li sec:authorize="isAuthenticated()">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Sign-out</button>
+        </form>
+    </li>
+
+    <li sec:authorize="hasRole('ADMIN')">
+        <a href="/admin">Goto Administration</a>
+    </li>
+
+</ul>
+</body>
+</html>
